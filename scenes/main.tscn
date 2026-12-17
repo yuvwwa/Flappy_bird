@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://bqkike6ksc3i4"]
+
+[ext_resource type="Script" uid="uid://de3h0nygop1ul" path="res://scripts/background.gd" id="1_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://8b2luxcd3ujg" path="res://assets/background.jpg" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://cpusnrolaq3qa" path="res://scripts/bird.gd" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://bdvgunt4vp14v" path="res://assets/bird.png" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dhgjjuygnb0kc" path="res://scenes/PipePair.tscn" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://clhhf7i2psxmn" path="res://scripts/pipes.gd" id="5_tefeu"]
+[ext_resource type="Texture2D" uid="uid://be1o303gp7oc3" path="res://assets/game_over.png" id="7_85g3d"]
+[ext_resource type="Script" uid="uid://02uc0uwp38jg" path="res://scripts/game_over.gd" id="7_tipki"]
+[ext_resource type="Texture2D" uid="uid://daiiefa1lmnrj" path="res://assets/menu_button.png" id="8_choun"]
+[ext_resource type="Texture2D" uid="uid://caplsjl1gmote" path="res://assets/ok_button.png" id="9_ya4ey"]
+[ext_resource type="Script" uid="uid://blu7y2057gq14" path="res://scripts/score.gd" id="11_ya4ey"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c6q5y"]
+radius = 25.079872
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6q5y"]
+size = Vector2(2091.25, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qgqav"]
+size = Vector2(2276, 25)
+
+[node name="Main" type="Node2D" unique_id=2141070169]
+
+[node name="Background" type="Node2D" parent="." unique_id=1501753486]
+script = ExtResource("1_jyhfs")
+
+[node name="Background1" type="Sprite2D" parent="Background" unique_id=665393179]
+position = Vector2(456, 343)
+scale = Vector2(1.4991777, 1.4967177)
+texture = ExtResource("1_o5qli")
+
+[node name="Background2" type="Sprite2D" parent="Background" unique_id=1595301569]
+position = Vector2(1369.3876, 343)
+scale = Vector2(1.5053045, 1.4978118)
+texture = ExtResource("1_o5qli")
+
+[node name="Bird" type="CharacterBody2D" parent="." unique_id=744223742]
+script = ExtResource("1_sugp2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bird" unique_id=1431038737]
+position = Vector2(250, 339.9297)
+scale = Vector2(0.074548654, 0.08689881)
+texture = ExtResource("3_jyhfs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bird" unique_id=236288084]
+position = Vector2(251, 341)
+shape = SubResource("CircleShape2D_c6q5y")
+
+[node name="Boundaries" type="Node2D" parent="." unique_id=1154292924]
+position = Vector2(-1, -4)
+
+[node name="BottomBoundary" type="CharacterBody2D" parent="Boundaries" unique_id=669713627]
+position = Vector2(456, 686)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/BottomBoundary" unique_id=1036186938]
+position = Vector2(592, 4)
+shape = SubResource("RectangleShape2D_c6q5y")
+
+[node name="TopBoundary" type="CharacterBody2D" parent="Boundaries" unique_id=1936657994]
+position = Vector2(456, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/TopBoundary" unique_id=1983461916]
+position = Vector2(684, 0)
+shape = SubResource("RectangleShape2D_qgqav")
+
+[node name="Pipes" type="Node2D" parent="." unique_id=958902886]
+script = ExtResource("5_tefeu")
+
+[node name="PipePair" parent="Pipes" unique_id=2137935153 instance=ExtResource("5_tbgi4")]
+position = Vector2(1000, 0)
+
+[node name="GameOver" type="CanvasLayer" parent="." unique_id=1184066876]
+visible = false
+script = ExtResource("7_tipki")
+
+[node name="GameOverText" type="Sprite2D" parent="GameOver" unique_id=1494829546]
+position = Vector2(457, 270.75)
+scale = Vector2(2.042105, 2.66)
+texture = ExtResource("7_85g3d")
+
+[node name="MenuButton" type="TextureButton" parent="GameOver" unique_id=1089945719]
+offset_left = 275.99997
+offset_top = 420.0
+offset_right = 322.99997
+offset_bottom = 437.0
+scale = Vector2(1.7553191, 2.6176465)
+texture_normal = ExtResource("8_choun")
+
+[node name="OkButton" type="TextureButton" parent="GameOver" unique_id=424001624]
+offset_left = 548.0
+offset_top = 418.0
+offset_right = 548.0
+offset_bottom = 418.0
+scale = Vector2(1.7826087, 2.7352936)
+texture_normal = ExtResource("9_ya4ey")
+
+[node name="Score" type="CanvasLayer" parent="." unique_id=1845238735]
+script = ExtResource("11_ya4ey")
+
+[node name="Digit1" type="Sprite2D" parent="Score" unique_id=2105031261]
+position = Vector2(420, 60)
+scale = Vector2(3, 3)
+
+[node name="Digit2" type="Sprite2D" parent="Score" unique_id=356688983]
+position = Vector2(456, 60)
+scale = Vector2(3, 3)
+
+[node name="Digit3" type="Sprite2D" parent="Score" unique_id=1066380440]
+position = Vector2(492, 60)
+scale = Vector2(3, 3)

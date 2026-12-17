@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://yrgntg5bkggi"]
+
+[ext_resource type="Script" uid="uid://cio0gmt3jrqb5" path="res://scripts/menu.gd" id="1_o0tnf"]
+[ext_resource type="Texture2D" uid="uid://8b2luxcd3ujg" path="res://assets/background.jpg" id="1_xdvgc"]
+[ext_resource type="Texture2D" uid="uid://n2shimfhj3dk" path="res://assets/flappy_bird.png" id="2_11y2r"]
+[ext_resource type="Texture2D" uid="uid://dtjub1ijulbs0" path="res://assets/start_button.png" id="3_o0tnf"]
+
+[node name="Menu" type="Node2D" unique_id=206297189]
+script = ExtResource("1_o0tnf")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=639210101]
+position = Vector2(456.00006, 343)
+scale = Vector2(1.5000002, 1.5010941)
+texture = ExtResource("1_xdvgc")
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=1020916251]
+position = Vector2(456, 190)
+scale = Vector2(0.3657548, 0.37258694)
+texture = ExtResource("2_11y2r")
+
+[node name="StartButton" type="TextureButton" parent="." unique_id=1985150006]
+offset_left = 390.0
+offset_top = 400.0
+offset_right = 434.0
+offset_bottom = 440.0
+scale = Vector2(3, 3)
+texture_normal = ExtResource("3_o0tnf")
